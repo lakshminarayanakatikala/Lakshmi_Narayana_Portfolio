@@ -1,0 +1,46 @@
+# Deploys to GitHub Pages. In the repo: Settings -> Pages -> Source: "GitHub Actions".
+# Works for a user site (USER.github.io) or a custom domain, both served from "/".
+# A project site under /REPO/ is NOT supported as-is: fonts, resume and in-page links
+# use root-absolute paths. Use a custom domain, or Vercel/Netlify, instead.
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Pages serves 404.html for unknown paths; reuse the app shell.
+      - run: cp dist/portfolio/browser/index.html dist/portfolio/browser/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/portfolio/browser
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

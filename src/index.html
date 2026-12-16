@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Lakshmi Narayana Katikala — Full-Stack Developer (MERN · Spring Boot)</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Full-stack developer in Hyderabad building scalable REST APIs and clean web apps with Node.js, Spring Boot, React and Angular. JWT auth, RBAC, Stripe, Docker.">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="color-scheme" content="dark light">
+  <meta name="author" content="Lakshmi Narayana Katikala">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    // Runs before first paint: apply saved/system theme and flag whether motion is allowed.
+    (function () {
+      var d = document.documentElement, t = 'dark';
+      try {
+        var s = localStorage.getItem('theme');
+        if (s === 'light' || s === 'dark') t = s;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      } catch (e) {}
+      d.setAttribute('data-theme', t);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
