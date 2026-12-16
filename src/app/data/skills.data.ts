@@ -1,4 +1,4 @@
-export type Icon3dKind = 'code' | 'layout' | 'server' | 'database' | 'layers' | 'tools' | 'shield';
+export type Icon3dKind = 'code' | 'layout' | 'server' | 'database' | 'layers' | 'tools' | 'shield' | 'messaging' | 'activity';
 
 export interface SkillGroup {
   id: string;
@@ -79,6 +79,24 @@ export const skillGroups: SkillGroup[] = [
     countAsTech: true,
   },
   {
+    id: 'messaging',
+    title: 'Messaging & Streaming',
+    blurb: 'Decoupling services with queues and event streams.',
+    icon: 'messaging',
+    items: ['RabbitMQ', 'Kafka'],
+    size: 'md',
+    countAsTech: true,
+  },
+  {
+    id: 'monitoring',
+    title: 'Monitoring',
+    blurb: 'Metrics and dashboards so problems show up early.',
+    icon: 'activity',
+    items: ['Prometheus', 'Grafana'],
+    size: 'md',
+    countAsTech: true,
+  },
+  {
     id: 'concepts',
     title: 'Concepts',
     blurb: 'The practices behind code that holds up.',
@@ -90,7 +108,7 @@ export const skillGroups: SkillGroup[] = [
       'Microservices',
       'Agile/Scrum',
     ],
-    size: 'md',
+    size: 'lg',
     countAsTech: false,
   },
 ];
@@ -114,6 +132,10 @@ export const marqueeItems: string[] = [
   'Prisma',
   'Hibernate',
   'Docker',
+  'Kafka',
+  'RabbitMQ',
+  'Prometheus',
+  'Grafana',
   'GitHub Actions',
   'Azure',
   'Stripe',

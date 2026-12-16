@@ -4,13 +4,15 @@ import type { Icon3dKind } from '../../data/skills.data';
 let uid = 0;
 
 const TONES: Record<Icon3dKind, { a: string; b: string }> = {
-  code: { a: '#d9ff6b', b: '#6fb800' },
+  code: { a: '#b4a9ff', b: '#5a45e6' },
   layout: { a: '#7ee7ff', b: '#1f8fd6' },
-  server: { a: '#b9a4ff', b: '#5b3fd1' },
+  server: { a: '#7aa2ff', b: '#2748c8' },
   database: { a: '#ffd37a', b: '#e0801a' },
   layers: { a: '#ff9fc2', b: '#d12f78' },
   tools: { a: '#8ff2d2', b: '#12957a' },
   shield: { a: '#ffb08a', b: '#e0482a' },
+  messaging: { a: '#bef264', b: '#4d9a0e' },
+  activity: { a: '#fb7185', b: '#be123c' },
 };
 
 /** Lucide-style glyphs on a 24-unit grid. */
@@ -27,6 +29,8 @@ const GLYPHS: Record<Icon3dKind, string[]> = {
     'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
     'm9 12 2 2 4-4',
   ],
+  messaging: ['M22 2 11 13', 'M22 2 15 22l-4-9-9-4z'],
+  activity: ['M22 12h-4l-3 9L9 3l-3 9H2'],
 };
 
 /**
